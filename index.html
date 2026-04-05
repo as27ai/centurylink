@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CenturyLink | Blazing Fast Fiber & Home Internet</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-900: #004d2b;
+      --green-700: #00704a;
+      --green-600: #009b3a;
+      --green-500: #00b34a;
+      --green-400: #33cc66;
+      --green-100: #e6f9ee;
+      --green-50:  #f0fdf5;
+
+      --gray-900: #111827;
+      --gray-800: #1f2937;
+      --gray-700: #374151;
+      --gray-600: #4b5563;
+      --gray-500: #6b7280;
+      --gray-400: #9ca3af;
+      --gray-300: #d1d5db;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+      --gray-50:  #f9fafb;
+
+      --white: #ffffff;
+      --black: #000000;
+
+      --accent-blue: #0ea5e9;
+      --accent-purple: #8b5cf6;
+      --promo-orange: #f59e0b;
+      --promo-red: #ef4444;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,.1);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,.12);
+      --shadow-xl: 0 16px 48px rgba(0,0,0,.16);
+
+      --transition: all .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Avenir Next LT Pro', 'Avenir Next', 'Avenir', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--gray-800);
+      line-height: 1.6;
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+    ul { list-style: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--green-600); margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: ''; width: 24px; height: 2px; background: var(--green-500); border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700;
+      color: var(--gray-900); line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.125rem; color: var(--gray-500); max-width: 600px; line-height: 1.7;
+    }
+
+    /* ===== ANNOUNCEMENT BAR ===== */
+    .announcement-bar {
+      background: linear-gradient(90deg, var(--green-900), var(--green-700));
+      color: var(--white); text-align: center;
+      padding: 10px 24px; font-size: .875rem; font-weight: 500;
+    }
+    .announcement-bar strong { color: var(--green-400); }
+    .announcement-bar a { color: var(--green-400); text-decoration: underline; margin-left: 8px; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 24px; height: 72px;
+      display: flex; align-items: center;
+    }
+    .nav-inner {
+      max-width: 1200px; width: 100%; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.5rem; font-weight: 700; color: var(--green-700);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo svg { width: 32px; height: 32px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 600; color: var(--gray-700);
+      transition: var(--transition); position: relative;
+    }
+    .nav-links a:hover { color: var(--green-600); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--green-500);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--green-600); color: var(--white);
+      padding: 10px 24px; border-radius: var(--radius-full);
+      font-size: .875rem; font-weight: 600;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--green-700); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--green-900) 0%, #001a0f 50%, var(--gray-900) 100%);
+      padding: 100px 24px 120px;
+      overflow: hidden; min-height: 640px;
+      display: flex; align-items: center;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -200px; right: -200px;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(0,179,74,.15) 0%, transparent 70%);
+      animation: pulse-glow 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(14,165,233,.1) 0%, transparent 70%);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { transform: scale(1); opacity: .6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    .hero-grid {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .hero-content { color: var(--white); }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+      padding: 6px 16px; border-radius: var(--radius-full);
+      font-size: .8rem; font-weight: 600; color: var(--green-400);
+      margin-bottom: 24px; backdrop-filter: blur(8px);
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green-400);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800;
+      line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--green-400), var(--accent-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,.7); line-height: 1.7;
+      margin-bottom: 32px; max-width: 480px;
+    }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 40px;
+    }
+    .hero-stat-value {
+      font-size: 1.75rem; font-weight: 800; color: var(--white);
+    }
+    .hero-stat-label {
+      font-size: .8rem; color: rgba(255,255,255,.5); margin-top: 2px;
+    }
+
+    /* Address Checker */
+    .address-checker {
+      background: rgba(255,255,255,.07); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-lg); padding: 36px;
+    }
+    .address-checker h3 {
+      font-size: 1.25rem; font-weight: 700; color: var(--white); margin-bottom: 6px;
+    }
+    .address-checker p {
+      font-size: .875rem; color: rgba(255,255,255,.5); margin-bottom: 20px;
+    }
+    .address-form { display: flex; flex-direction: column; gap: 12px; }
+    .input-group { position: relative; }
+    .input-group svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--gray-400); width: 20px; height: 20px;
+    }
+    .address-form input {
+      width: 100%; padding: 14px 16px 14px 44px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-sm); color: var(--white);
+      font-size: .95rem; font-family: inherit;
+      transition: var(--transition);
+    }
+    .address-form input::placeholder { color: rgba(255,255,255,.4); }
+    .address-form input:focus {
+      outline: none; border-color: var(--green-500);
+      background: rgba(255,255,255,.12);
+      box-shadow: 0 0 0 3px rgba(0,179,74,.2);
+    }
+    .address-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-check {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      color: var(--white); border-radius: var(--radius-sm);
+      font-size: 1rem; font-weight: 700;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-check:hover {
+      background: linear-gradient(135deg, var(--green-400), var(--green-500));
+      transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,179,74,.3);
+    }
+    .address-checker .fine-print {
+      font-size: .75rem; color: rgba(255,255,255,.35); margin-top: 12px; text-align: center;
+    }
+
+    /* ===== PROMO BANNER ===== */
+    .promo-banner {
+      background: linear-gradient(90deg, #fefce8, #fef3c7, #fefce8);
+      border-bottom: 1px solid #fde68a;
+      padding: 20px 24px;
+    }
+    .promo-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      flex-wrap: wrap; text-align: center;
+    }
+    .promo-tag {
+      background: linear-gradient(135deg, var(--promo-orange), #d97706);
+      color: var(--white); padding: 4px 14px;
+      border-radius: var(--radius-full); font-size: .75rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .promo-text { font-size: 1rem; font-weight: 600; color: var(--gray-800); }
+    .promo-text strong { color: var(--green-700); }
+    .promo-countdown {
+      display: flex; gap: 8px; align-items: center;
+    }
+    .countdown-unit {
+      background: var(--gray-900); color: var(--white);
+      padding: 6px 10px; border-radius: var(--radius-sm);
+      font-size: .85rem; font-weight: 700; min-width: 42px; text-align: center;
+    }
+    .countdown-sep { color: var(--gray-400); font-weight: 700; }
+
+    /* ===== PLANS ===== */
+    .plans {
+      padding: 100px 24px;
+      background: var(--gray-50);
+    }
+    .plans-header { text-align: center; margin-bottom: 60px; }
+    .plans-header .section-subtitle { margin: 0 auto; }
+
+    .plan-toggle {
+      display: inline-flex; background: var(--gray-200);
+      border-radius: var(--radius-full); padding: 4px;
+      margin-bottom: 48px;
+    }
+    .plan-toggle button {
+      padding: 10px 28px; border-radius: var(--radius-full);
+      font-size: .875rem; font-weight: 600;
+      background: transparent; color: var(--gray-600);
+      transition: var(--transition);
+    }
+    .plan-toggle button.active {
+      background: var(--white); color: var(--green-700);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .plan-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative;
+      transition: var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--green-500);
+    }
+    .plan-card.featured {
+      border: 2px solid var(--green-500);
+      box-shadow: var(--shadow-lg);
+      transform: scale(1.03);
+    }
+    .plan-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+    .plan-ribbon {
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      color: var(--white); padding: 6px 20px;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .plan-type {
+      font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+      padding: 4px 12px; border-radius: var(--radius-full); display: inline-block;
+      margin-bottom: 16px;
+    }
+    .plan-type.copper { background: #fef3c7; color: #92400e; }
+    .plan-type.fiber { background: var(--green-100); color: var(--green-700); }
+    .plan-name { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+    .plan-speed { font-size: .9rem; color: var(--gray-500); margin-bottom: 20px; }
+    .plan-speed strong { color: var(--gray-700); }
+    .plan-price-row {
+      display: flex; align-items: baseline; gap: 4px;
+      margin-bottom: 4px;
+    }
+    .plan-currency { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); align-self: flex-start; margin-top: 8px; }
+    .plan-amount { font-size: 3.25rem; font-weight: 800; color: var(--gray-900); line-height: 1; }
+    .plan-period { font-size: .9rem; color: var(--gray-500); }
+    .plan-original {
+      font-size: .85rem; color: var(--gray-400);
+      text-decoration: line-through; margin-bottom: 4px;
+    }
+    .plan-promo-note {
+      font-size: .8rem; font-weight: 600; color: var(--green-600);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .plan-divider { height: 1px; background: var(--gray-200); margin: 20px 0; }
+    .plan-features { flex: 1; margin-bottom: 24px; }
+    .plan-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .875rem; color: var(--gray-600);
+      padding: 6px 0;
+    }
+    .plan-features li svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--green-500); margin-top: 1px; }
+    .btn-plan {
+      width: 100%; padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: .95rem; font-weight: 700;
+      transition: var(--transition);
+    }
+    .btn-plan.primary {
+      background: var(--green-600); color: var(--white);
+    }
+    .btn-plan.primary:hover {
+      background: var(--green-700); transform: translateY(-1px); box-shadow: var(--shadow-md);
+    }
+    .btn-plan.secondary {
+      background: var(--white); color: var(--green-700);
+      border: 2px solid var(--green-600);
+    }
+    .btn-plan.secondary:hover { background: var(--green-50); }
+    .plans-note {
+      text-align: center; margin-top: 40px;
+      font-size: .8rem; color: var(--gray-400); max-width: 700px; margin-left: auto; margin-right: auto;
+    }
+
+    /* ===== FIBER BENEFITS ===== */
+    .fiber-benefits {
+      padding: 100px 24px;
+      background: var(--white);
+    }
+    .fiber-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    .fiber-visual {
+      position: relative;
+    }
+    .fiber-visual-card {
+      background: linear-gradient(135deg, var(--green-900), #001a0f);
+      border-radius: var(--radius-xl); padding: 48px;
+      position: relative; overflow: hidden;
+    }
+    .fiber-visual-card::before {
+      content: ''; position: absolute; top: -50px; right: -50px;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(0,179,74,.2) 0%, transparent 70%);
+    }
+    .fiber-speed-display {
+      position: relative; z-index: 2; text-align: center; color: var(--white);
+    }
+    .speed-number {
+      font-size: 6rem; font-weight: 800; line-height: 1;
+      background: linear-gradient(135deg, var(--green-400), var(--accent-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .speed-unit { font-size: 2rem; font-weight: 700; color: rgba(255,255,255,.6); }
+    .speed-label { font-size: 1rem; color: rgba(255,255,255,.4); margin-top: 8px; }
+
+    .fiber-meter {
+      margin-top: 32px;
+      background: rgba(255,255,255,.1); border-radius: var(--radius-full);
+      height: 8px; overflow: hidden;
+    }
+    .fiber-meter-fill {
+      height: 100%; width: 0; border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--green-500), var(--accent-blue));
+      animation: meter-fill 2s ease-out forwards;
+    }
+    @keyframes meter-fill { to { width: 92%; } }
+
+    .fiber-stats-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px; margin-top: 24px;
+    }
+    .fiber-stat-item {
+      text-align: center; padding: 16px;
+      background: rgba(255,255,255,.05); border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .fiber-stat-item .val { font-size: 1.25rem; font-weight: 800; color: var(--white); }
+    .fiber-stat-item .lbl { font-size: .7rem; color: rgba(255,255,255,.4); margin-top: 2px; }
+
+    .fiber-benefits-list { display: flex; flex-direction: column; gap: 28px; }
+    .fiber-benefit-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .fiber-benefit-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--green-100); border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fiber-benefit-icon svg { width: 24px; height: 24px; color: var(--green-600); }
+    .fiber-benefit-item h4 { font-size: 1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+    .fiber-benefit-item p { font-size: .875rem; color: var(--gray-500); line-height: 1.6; }
+
+    /* ===== WIFI 7 ===== */
+    .wifi7 {
+      padding: 100px 24px;
+      background: linear-gradient(180deg, var(--gray-900), #0a1628);
+      color: var(--white);
+    }
+    .wifi7 .container { text-align: center; }
+    .wifi7 .section-label { color: var(--accent-blue); }
+    .wifi7 .section-label::before { background: var(--accent-blue); }
+    .wifi7 .section-title { color: var(--white); }
+    .wifi7 .section-subtitle { color: rgba(255,255,255,.5); margin: 0 auto 60px; }
+
+    .wifi7-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      margin-bottom: 60px;
+    }
+    .wifi7-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg); padding: 32px 24px;
+      transition: var(--transition); text-align: center;
+    }
+    .wifi7-card:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(14,165,233,.3);
+      transform: translateY(-4px);
+    }
+    .wifi7-card-icon {
+      width: 56px; height: 56px; margin: 0 auto 20px;
+      background: linear-gradient(135deg, rgba(14,165,233,.2), rgba(139,92,246,.2));
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wifi7-card-icon svg { width: 28px; height: 28px; color: var(--accent-blue); }
+    .wifi7-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .wifi7-card p { font-size: .85rem; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+    .wifi7-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      padding: 16px 32px; border-radius: var(--radius-full);
+    }
+    .wifi7-badge-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--green-500); position: relative;
+    }
+    .wifi7-badge-dot::after {
+      content: ''; position: absolute; inset: -4px;
+      border-radius: 50%; border: 2px solid var(--green-500);
+      animation: ping 2s ease-out infinite; opacity: 0;
+    }
+    @keyframes ping { 0%{ transform:scale(1); opacity:.6; } 100%{ transform:scale(1.8); opacity:0; } }
+    .wifi7-badge span { font-size: .9rem; font-weight: 600; color: rgba(255,255,255,.7); }
+    .wifi7-badge strong { color: var(--white); }
+
+    /* ===== SECURITY ===== */
+    .security {
+      padding: 100px 24px;
+      background: var(--white);
+    }
+    .security-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center;
+    }
+    .security-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .security-card {
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md); padding: 24px;
+      transition: var(--transition);
+    }
+    .security-card:hover {
+      border-color: var(--green-500); box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .security-card svg { width: 32px; height: 32px; color: var(--green-600); margin-bottom: 12px; }
+    .security-card h4 { font-size: .95rem; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+    .security-card p { font-size: .8rem; color: var(--gray-500); line-height: 1.5; }
+
+    /* ===== COMPARISON ===== */
+    .comparison {
+      padding: 100px 24px;
+      background: var(--gray-50);
+    }
+    .comparison .container { text-align: center; }
+    .comparison .section-subtitle { margin: 0 auto 48px; }
+    .comparison-table {
+      width: 100%; max-width: 900px; margin: 0 auto;
+      border-collapse: separate; border-spacing: 0;
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    .comparison-table thead th {
+      padding: 20px 24px;
+      font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--gray-500); background: var(--gray-50);
+      border-bottom: 2px solid var(--gray-200);
+    }
+    .comparison-table thead th:first-child { text-align: left; }
+    .comparison-table thead th.highlight {
+      color: var(--green-700); background: var(--green-50);
+      border-bottom-color: var(--green-500);
+    }
+    .comparison-table tbody td {
+      padding: 16px 24px; border-bottom: 1px solid var(--gray-100);
+      font-size: .9rem; text-align: center;
+    }
+    .comparison-table tbody td:first-child { text-align: left; font-weight: 600; color: var(--gray-700); }
+    .comparison-table tbody td.highlight { background: var(--green-50); }
+    .comparison-table tbody tr:last-child td { border-bottom: none; }
+    .check-icon { color: var(--green-500); font-size: 1.25rem; font-weight: 700; }
+    .cross-icon { color: var(--gray-300); font-size: 1rem; }
+    .partial-icon { color: var(--promo-orange); font-size: .8rem; font-weight: 600; }
+
+    /* ===== FREE MONTHS ===== */
+    .free-months {
+      padding: 80px 24px;
+      background: linear-gradient(135deg, var(--green-700), var(--green-900));
+      color: var(--white); text-align: center;
+    }
+    .free-months h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 16px;
+    }
+    .free-months p { font-size: 1.125rem; color: rgba(255,255,255,.7); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .free-months .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--green-700);
+      padding: 16px 40px; border-radius: var(--radius-full);
+      font-size: 1rem; font-weight: 700;
+      transition: var(--transition);
+    }
+    .free-months .btn-cta:hover {
+      transform: translateY(-2px); box-shadow: var(--shadow-xl);
+    }
+    .free-months-features {
+      display: flex; justify-content: center; gap: 40px;
+      margin-top: 40px; flex-wrap: wrap;
+    }
+    .free-months-feature {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .9rem; color: rgba(255,255,255,.7);
+    }
+    .free-months-feature svg { width: 20px; height: 20px; color: var(--green-400); }
+
+    /* ===== FAQ ===== */
+    .faq {
+      padding: 100px 24px;
+      background: var(--white);
+    }
+    .faq .container { max-width: 800px; }
+    .faq-header { text-align: center; margin-bottom: 48px; }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .faq-question {
+      width: 100%; padding: 20px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      background: none; font-size: 1rem; font-weight: 600;
+      color: var(--gray-800); text-align: left;
+      transition: var(--transition);
+    }
+    .faq-question:hover { color: var(--green-600); }
+    .faq-question svg {
+      width: 20px; height: 20px; flex-shrink: 0; color: var(--gray-400);
+      transition: transform .3s ease;
+    }
+    .faq-item.open .faq-question svg { transform: rotate(180deg); color: var(--green-600); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 0 20px;
+      font-size: .9rem; color: var(--gray-500); line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--gray-900); color: rgba(255,255,255,.5);
+      padding: 60px 24px 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; max-width: 1200px; margin: 0 auto;
+      padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand .nav-logo { color: var(--green-400); margin-bottom: 16px; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 320px; }
+    .footer-col h4 {
+      font-size: .8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: rgba(255,255,255,.3);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block; font-size: .875rem; color: rgba(255,255,255,.5);
+      padding: 4px 0; transition: var(--transition);
+    }
+    .footer-col a:hover { color: var(--green-400); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto; padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .8rem;
+    }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a:hover { color: var(--green-400); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .fiber-grid, .security-grid { grid-template-columns: 1fr; gap: 48px; }
+      .wifi7-grid { grid-template-columns: repeat(2, 1fr); }
+      .plans-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .plan-card.featured { transform: none; }
+      .plan-card.featured:hover { transform: translateY(-4px); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px 80px; }
+      .hero-stats { gap: 24px; }
+      .address-row { grid-template-columns: 1fr; }
+      .wifi7-grid { grid-template-columns: 1fr; }
+      .security-features { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .comparison-table { font-size: .8rem; }
+      .comparison-table thead th, .comparison-table tbody td { padding: 12px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  <strong>Limited Time Offer:</strong> Get your first 3 months FREE on any Fiber plan.
+  <a href="#plans">View Plans &rarr;</a>
+</div>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.5"/><path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      CenturyLink
+    </a>
+    <div class="nav-links">
+      <a href="#plans">Plans</a>
+      <a href="#fiber-benefits">Why Fiber</a>
+      <a href="#wifi7">WiFi 7</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+      <a href="#">My Account</a>
+    </div>
+    <a href="#plans" class="nav-cta">Check Availability</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Now Available &mdash; Fiber Gigabit
+      </div>
+      <h1>
+        Internet that<br>
+        moves at the<br>
+        <span class="gradient-text">speed of life.</span>
+      </h1>
+      <p class="hero-sub">
+        Experience ultra-fast fiber internet with symmetrical upload &amp; download speeds, no contracts, and no data caps. Powered by a 99.9% reliable network.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">1 Gig</div>
+          <div class="hero-stat-label">Max Download Speed</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">99.9%</div>
+          <div class="hero-stat-label">Network Reliability</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">0</div>
+          <div class="hero-stat-label">Data Caps</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address Checker -->
+    <div class="address-checker">
+      <h3>Check availability at your address</h3>
+      <p>See which speeds and plans are available where you live.</p>
+      <form class="address-form" onsubmit="handleCheck(event)">
+        <div class="input-group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <input type="text" placeholder="Street address" required>
+        </div>
+        <div class="address-row">
+          <div class="input-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
+            <input type="text" placeholder="City">
+          </div>
+          <div class="input-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7l9-4 9 4M3 7v10l9 4 9-4V7"/></svg>
+            <input type="text" placeholder="ZIP Code" maxlength="5" pattern="[0-9]{5}" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-check">
+          Check Available Speeds
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+      <p class="fine-print">Service availability varies by location. Enter your address to see plans.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Promo Countdown Banner -->
+<div class="promo-banner">
+  <div class="promo-inner">
+    <span class="promo-tag">Limited Time</span>
+    <span class="promo-text">Fiber promo pricing ends <strong>June 30, 2026</strong> &mdash; Lock in your rate today</span>
+    <div class="promo-countdown">
+      <div class="countdown-unit" id="countdown-days">87</div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit" id="countdown-hours">14</div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit" id="countdown-mins">22</div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit" id="countdown-secs">05</div>
+    </div>
+  </div>
+</div>
+
+<!-- Plans -->
+<section class="plans" id="plans">
+  <div class="plans-header">
+    <span class="section-label">Our Plans</span>
+    <h2 class="section-title">Simple plans. Transparent pricing.</h2>
+    <p class="section-subtitle">Choose the speed that fits your household. No annual contracts, no hidden fees, no surprises.</p>
+  </div>
+
+  <div class="plans-grid">
+
+    <!-- Copper Plan -->
+    <div class="plan-card">
+      <span class="plan-type copper">Copper DSL</span>
+      <h3 class="plan-name">Simply Unlimited</h3>
+      <p class="plan-speed">Speeds up to <strong>140 Mbps</strong></p>
+      <div class="plan-price-row">
+        <span class="plan-currency">$</span>
+        <span class="plan-amount">55</span>
+        <span class="plan-period">/mo</span>
+      </div>
+      <p class="plan-promo-note" style="visibility: hidden;">&nbsp;</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited data included</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>99.9% network reliability</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Stream HD &amp; work from home</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Connect multiple devices</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No annual contract</li>
+      </ul>
+      <button class="btn-plan secondary">Get Started</button>
+    </div>
+
+    <!-- Fiber 500 Mbps -->
+    <div class="plan-card">
+      <span class="plan-type fiber">Fiber</span>
+      <h3 class="plan-name">Fiber 500</h3>
+      <p class="plan-speed">Speeds up to <strong>500 Mbps</strong></p>
+      <div class="plan-price-row">
+        <span class="plan-currency">$</span>
+        <span class="plan-amount">30</span>
+        <span class="plan-period">/mo</span>
+      </div>
+      <p class="plan-promo-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+        First 3 months FREE
+      </p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited data included</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Symmetrical upload &amp; download</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>FREE installation ($129 value)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>WiFi 7 equipment included</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Built-in cybersecurity &amp; anti-virus</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No annual contract</li>
+      </ul>
+      <button class="btn-plan primary">Get Fiber 500</button>
+    </div>
+
+    <!-- Fiber 1 Gig -->
+    <div class="plan-card featured">
+      <div class="plan-ribbon">Best Value</div>
+      <span class="plan-type fiber">Fiber</span>
+      <h3 class="plan-name">Fiber Gig</h3>
+      <p class="plan-speed">Speeds up to <strong>1 Gbps</strong></p>
+      <p class="plan-original">$75/mo</p>
+      <div class="plan-price-row">
+        <span class="plan-currency">$</span>
+        <span class="plan-amount">40</span>
+        <span class="plan-period">/mo</span>
+      </div>
+      <p class="plan-promo-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+        First 3 months FREE &bull; Promo until June
+      </p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited data included</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Symmetrical upload &amp; download</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>FREE installation ($129 value)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>WiFi 7 equipment included</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Built-in cybersecurity &amp; anti-virus</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Low-lag gaming &amp; 4K streaming</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No annual contract</li>
+      </ul>
+      <button class="btn-plan primary">Get Fiber Gig</button>
+    </div>
+  </div>
+
+  <p class="plans-note">
+    Paperless billing required. Taxes and fees apply. Speed may not be available in your area. Fiber promotional pricing valid through June 30, 2026. First 3 months free applies to new Fiber customers; standard rate begins month 4. See full offer details at checkout.
+  </p>
+</section>
+
+<!-- Fiber Benefits -->
+<section class="fiber-benefits" id="fiber-benefits">
+  <div class="container">
+    <div class="fiber-grid">
+      <div class="fiber-visual">
+        <div class="fiber-visual-card">
+          <div class="fiber-speed-display">
+            <div class="speed-number">1 Gig</div>
+            <div class="speed-unit">Download &amp; Upload</div>
+            <div class="speed-label">Symmetrical Fiber Speeds</div>
+          </div>
+          <div class="fiber-meter"><div class="fiber-meter-fill"></div></div>
+          <div class="fiber-stats-row">
+            <div class="fiber-stat-item">
+              <div class="val">20x</div>
+              <div class="lbl">Faster than DSL</div>
+            </div>
+            <div class="fiber-stat-item">
+              <div class="val">&lt;5ms</div>
+              <div class="lbl">Latency</div>
+            </div>
+            <div class="fiber-stat-item">
+              <div class="val">100%</div>
+              <div class="lbl">Fiber-Optic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="section-label">Why Fiber</span>
+        <h2 class="section-title">Not all internet<br>is created equal.</h2>
+        <p class="section-subtitle" style="margin-bottom: 36px;">Fiber-optic internet transmits data as light through glass strands &mdash; delivering dramatically faster, more reliable performance than copper-based DSL or cable.</p>
+        <div class="fiber-benefits-list">
+          <div class="fiber-benefit-item">
+            <div class="fiber-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <h4>Symmetrical Speeds</h4>
+              <p>Upload and download at the same blazing speed. Perfect for video calls, cloud backups, and live streaming.</p>
+            </div>
+          </div>
+          <div class="fiber-benefit-item">
+            <div class="fiber-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <h4>Ultra-Low Latency</h4>
+              <p>Near-zero lag for competitive gaming, real-time collaboration, and seamless video conferencing. No more buffering.</p>
+            </div>
+          </div>
+          <div class="fiber-benefit-item">
+            <div class="fiber-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>Built to Last</h4>
+              <p>Fiber-optic cables resist interference from weather, electrical signals, and distance &mdash; delivering rock-solid reliability year-round.</p>
+            </div>
+          </div>
+          <div class="fiber-benefit-item">
+            <div class="fiber-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div>
+              <h4>Whole-Home Performance</h4>
+              <p>Power every device in your household simultaneously &mdash; smart TVs, laptops, tablets, gaming consoles &mdash; without slowdowns.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WiFi 7 -->
+<section class="wifi7" id="wifi7">
+  <div class="container">
+    <span class="section-label">Latest Technology</span>
+    <h2 class="section-title">Next-Gen WiFi 7. Included.</h2>
+    <p class="section-subtitle">Every CenturyLink Fiber plan comes with our latest WiFi 7 router &mdash; delivering faster wireless speeds, lower latency, and smarter whole-home coverage at no extra cost.</p>
+
+    <div class="wifi7-grid">
+      <div class="wifi7-card">
+        <div class="wifi7-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h4>4.8x Faster</h4>
+        <p>WiFi 7 delivers up to 4.8x the throughput of WiFi 6, reaching speeds over 5 Gbps wirelessly.</p>
+      </div>
+      <div class="wifi7-card">
+        <div class="wifi7-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h6l3-9 3 18 3-9h5"/></svg>
+        </div>
+        <h4>Ultra-Low Lag</h4>
+        <p>Multi-Link Operation (MLO) uses multiple bands simultaneously for consistent, lag-free performance.</p>
+      </div>
+      <div class="wifi7-card">
+        <div class="wifi7-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0118 0"/><path d="M6.5 12a5.5 5.5 0 0111 0"/><circle cx="12" cy="12" r="1.5"/></svg>
+        </div>
+        <h4>Whole-Home Mesh</h4>
+        <p>Seamless coverage that blankets every room. No dead zones, even in large homes up to 3,000+ sq ft.</p>
+      </div>
+      <div class="wifi7-card">
+        <div class="wifi7-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h4>Smart Bandwidth</h4>
+        <p>Automatically directs bandwidth to your active devices, optimizing for streaming, gaming, and video calls.</p>
+      </div>
+    </div>
+
+    <div class="wifi7-badge">
+      <div class="wifi7-badge-dot"></div>
+      <span>Included <strong>free</strong> with every Fiber plan &mdash; no monthly equipment fee</span>
+    </div>
+  </div>
+</section>
+
+<!-- Security & Monitoring -->
+<section class="security" id="security">
+  <div class="container">
+    <div class="security-grid">
+      <div>
+        <span class="section-label">Protection Built In</span>
+        <h2 class="section-title">Your network.<br>Your rules.</h2>
+        <p class="section-subtitle" style="margin-bottom: 36px;">
+          CenturyLink Fiber includes enterprise-grade security and smart home monitoring tools &mdash; so you can protect your family and control your network from anywhere.
+        </p>
+        <a href="#plans" class="btn-plan primary" style="display:inline-flex; width:auto; padding: 14px 32px; border-radius: var(--radius-full);">
+          Explore Fiber Plans &rarr;
+        </a>
+      </div>
+      <div class="security-features">
+        <div class="security-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h4>Anti-Virus Protection</h4>
+          <p>Built-in network-level anti-virus blocks malware, ransomware, and phishing threats before they reach your devices.</p>
+        </div>
+        <div class="security-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <h4>Network Monitoring</h4>
+          <p>Real-time dashboard shows every connected device, data usage, and network health &mdash; all from the CenturyLink app.</p>
+        </div>
+        <div class="security-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <h4>Parental Controls</h4>
+          <p>Set screen time limits, block inappropriate content, and pause WiFi for specific devices &mdash; all with a tap.</p>
+        </div>
+        <div class="security-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <h4>Encrypted Connection</h4>
+          <p>128-bit encrypted WiFi keeps your personal data, passwords, and financial information secure on every device.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison Table -->
+<section class="comparison" id="comparison">
+  <div class="container">
+    <span class="section-label">How We Compare</span>
+    <h2 class="section-title">See how CenturyLink Fiber stacks up.</h2>
+    <p class="section-subtitle">We go head-to-head with the biggest names in internet &mdash; and come out on top where it matters most.</p>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="highlight">CenturyLink Fiber</th>
+          <th>Cable Internet</th>
+          <th>5G Home Internet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>100% Fiber-Optic Network</td>
+          <td class="highlight"><span class="check-icon">&#10003;</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+        </tr>
+        <tr>
+          <td>Symmetrical Upload &amp; Download</td>
+          <td class="highlight"><span class="check-icon">&#10003;</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+        </tr>
+        <tr>
+          <td>Unlimited Data</td>
+          <td class="highlight"><span class="check-icon">&#10003;</span></td>
+          <td><span class="partial-icon">Some plans</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+        </tr>
+        <tr>
+          <td>No Annual Contract</td>
+          <td class="highlight"><span class="check-icon">&#10003;</span></td>
+          <td><span class="partial-icon">Some plans</span></td>
+          <td><span class="check-icon">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>WiFi 7 Equipment Included</td>
+          <td class="highlight"><span class="check-icon">&#10003;</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+        </tr>
+        <tr>
+          <td>Built-in Anti-Virus &amp; Security</td>
+          <td class="highlight"><span class="check-icon">&#10003;</span></td>
+          <td><span class="partial-icon">Add-on</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+        </tr>
+        <tr>
+          <td>Free Installation</td>
+          <td class="highlight"><span class="check-icon">&#10003;</span></td>
+          <td><span class="cross-icon">&#10005;</span></td>
+          <td><span class="check-icon">&#10003;</span></td>
+        </tr>
+        <tr>
+          <td>Starting Price</td>
+          <td class="highlight" style="font-weight:700; color: var(--green-700);">$30/mo</td>
+          <td>$50+/mo</td>
+          <td>$50+/mo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Free Months CTA -->
+<section class="free-months">
+  <h2>Your first 3 months are on us.</h2>
+  <p>Switch to CenturyLink Fiber today and pay $0 for the first three months. No catches, no strings. Just fast internet.</p>
+  <a href="#plans" class="btn-cta">
+    Claim Your Free Months
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <div class="free-months-features">
+    <div class="free-months-feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+      No setup fees
+    </div>
+    <div class="free-months-feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+      Cancel anytime
+    </div>
+    <div class="free-months-feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+      WiFi 7 equipment included
+    </div>
+    <div class="free-months-feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+      Anti-virus protection
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-header">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common questions, clear answers.</h2>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What's the difference between Fiber and Copper (DSL) internet?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Fiber internet uses fiber-optic cables that transmit data as pulses of light, delivering dramatically faster speeds (up to 1 Gbps), symmetrical upload/download, and near-zero latency. Copper DSL uses traditional phone lines with lower maximum speeds (up to 140 Mbps). If Fiber is available at your address, it's the clear upgrade for streaming, gaming, remote work, and smart home devices.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What is WiFi 7 and why does it matter?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">WiFi 7 (802.11be) is the latest wireless standard, delivering up to 4.8x faster speeds than WiFi 6. It supports Multi-Link Operation (MLO), which lets your devices connect across multiple frequency bands simultaneously for lower latency and more consistent performance. Our WiFi 7 router is included free with every Fiber plan.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How does the 3 months free promotion work?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">New CenturyLink Fiber customers pay $0 for their first three months of service. Starting in month 4, your regular monthly rate applies ($30/mo for Fiber 500 or $40/mo for Fiber Gig during the promotional period through June 30, 2026). No promo codes needed &mdash; the credit is applied automatically at signup.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What security features are included?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Every Fiber plan includes network-level anti-virus and anti-malware protection, 128-bit encrypted WiFi, real-time network monitoring, parental controls (content filtering, screen time limits, and device pause), and a secure connection that helps block phishing attempts and suspicious sites before they reach your devices.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is there an annual contract?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">No. All CenturyLink plans are month-to-month with no annual contract and no early termination fees. You can cancel anytime.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I know if Fiber is available at my address?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Enter your address in the availability checker at the top of this page. We'll instantly show you which plans and speeds are available at your location. CenturyLink continues to expand its fiber network, so check back if it's not available yet.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.5"/><path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        CenturyLink
+      </div>
+      <p>Connecting homes and businesses with fast, reliable internet. Experience the difference fiber makes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Internet Plans</a>
+      <a href="#">Fiber Internet</a>
+      <a href="#">Bundles</a>
+      <a href="#">Business Internet</a>
+      <a href="#">Moving</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">My Account</a>
+      <a href="#">Pay Bill</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Speed Test</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About CenturyLink</a>
+      <a href="#">Careers</a>
+      <a href="#">Newsroom</a>
+      <a href="#">Investor Relations</a>
+      <a href="#">Refer &amp; Earn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 CenturyLink. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Do Not Sell My Info</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// FAQ Toggle
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Address Check Mock
+function handleCheck(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-check');
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>Checking...</span>';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;color:#00b34a;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Fiber Available at Your Address!</span>';
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+      document.getElementById('plans').scrollIntoView({ behavior: 'smooth' });
+    }, 2000);
+  }, 1500);
+}
+
+// Countdown Timer (to June 30, 2026)
+function updateCountdown() {
+  const target = new Date('2026-06-30T23:59:59').getTime();
+  const now = Date.now();
+  const diff = Math.max(0, target - now);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const secs = Math.floor((diff % (1000 * 60)) / 1000);
+  document.getElementById('countdown-days').textContent = String(days).padStart(2, '0') + 'd';
+  document.getElementById('countdown-hours').textContent = String(hours).padStart(2, '0') + 'h';
+  document.getElementById('countdown-mins').textContent = String(mins).padStart(2, '0') + 'm';
+  document.getElementById('countdown-secs').textContent = String(secs).padStart(2, '0') + 's';
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Scroll-triggered animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.plan-card, .wifi7-card, .security-card, .fiber-benefit-item, .faq-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  observer.observe(el);
+});
+
+// Spin animation for loading
+const style = document.createElement('style');
+style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
